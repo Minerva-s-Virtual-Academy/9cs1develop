@@ -1,0 +1,323 @@
+<div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333333; max-width: 900px; margin: auto; padding: 20px;">
+
+    <!-- HEADER SECTION -->
+    <header style="border-bottom: 3px solid #007BA6; padding-bottom: 10px; margin-bottom: 30px;">
+        <h1 style="color: #007BA6; margin-bottom: 5px;">Week 3 Develop: Binary Storage Units (IEC Standards)</h1>
+        <p style="color: #00796B; font-weight: bold; font-style: italic; margin-top: 0;">Instruction: Complete these interactive practice tasks to master converting between IEC binary storage units (KiB, MiB, GiB, TiB). (Est. Time: 30 mins)</p>
+    </header>
+
+    <!-- 1. QUICK REFERENCE & RULES -->
+    <section style="margin-bottom: 35px;">
+        <h2 style="color: #007BA6;">1. Quick Reference: IEC Binary Prefixes</h2>
+        <p>In Computer Science, we use <strong style="color: #C62828;">IEC standard binary prefixes</strong> based on powers of 2 (<strong style="color: #C62828;">$2^{10} = 1024$</strong>), rather than decimal multiples of 1000.</p>
+
+        <!-- TABLE OF UNITS -->
+        <div style="overflow-x: auto; margin: 20px 0;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; border: 2px solid #007BA6;">
+                <thead>
+                    <tr style="background-color: #007BA6; color: #ffffff;">
+                        <th style="padding: 10px; border: 1px solid #007BA6;">Unit Name</th>
+                        <th style="padding: 10px; border: 1px solid #007BA6;">Abbreviation</th>
+                        <th style="padding: 10px; border: 1px solid #007BA6;">Equivalent In Next Unit Down</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background-color: #ffffff;">
+                        <td style="padding: 10px; border: 1px solid #cccccc;"><strong style="color: #C62828;">Byte</strong></td>
+                        <td style="padding: 10px; border: 1px solid #cccccc;">B</td>
+                        <td style="padding: 10px; border: 1px solid #cccccc;">8 Bits</td>
+                    </tr>
+                    <tr style="background-color: #f9f9f9;">
+                        <td style="padding: 10px; border: 1px solid #cccccc;"><strong style="color: #C62828;">Kibibyte</strong></td>
+                        <td style="padding: 10px; border: 1px solid #cccccc;">KiB</td>
+                        <td style="padding: 10px; border: 1px solid #cccccc;">1,024 Bytes</td>
+                    </tr>
+                    <tr style="background-color: #ffffff;">
+                        <td style="padding: 10px; border: 1px solid #cccccc;"><strong style="color: #C62828;">Mebibyte</strong></td>
+                        <td style="padding: 10px; border: 1px solid #cccccc;">MiB</td>
+                        <td style="padding: 10px; border: 1px solid #cccccc;">1,024 Kibibytes (KiB)</td>
+                    </tr>
+                    <tr style="background-color: #f9f9f9;">
+                        <td style="padding: 10px; border: 1px solid #cccccc;"><strong style="color: #C62828;">Gibibyte</strong></td>
+                        <td style="padding: 10px; border: 1px solid #cccccc;">GiB</td>
+                        <td style="padding: 10px; border: 1px solid #cccccc;">1,024 Mebibytes (MiB)</td>
+                    </tr>
+                    <tr style="background-color: #ffffff;">
+                        <td style="padding: 10px; border: 1px solid #cccccc;"><strong style="color: #C62828;">Tebibyte</strong></td>
+                        <td style="padding: 10px; border: 1px solid #cccccc;">TiB</td>
+                        <td style="padding: 10px; border: 1px solid #cccccc;">1,024 Gibibytes (GiB)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- RULE BOX -->
+        <div style="background-color: #eef7fa; padding: 20px; border-radius: 8px; border-left: 5px solid #007BA6; margin-top: 20px;">
+            <h3 style="margin-top: 0; color: #007BA6;">The Golden Conversion Rule</h3>
+            <ul style="margin: 0; padding-left: 20px; line-height: 1.8;">
+                <li><strong>Converting DOWN to a smaller unit</strong> (e.g., GiB $\rightarrow$ MiB): <strong style="color: #C62828;">MULTIPLY by 1,024</strong></li>
+                <li><strong>Converting UP to a larger unit</strong> (e.g., KiB $\rightarrow$ MiB): <strong style="color: #C62828;">DIVIDE by 1,024</strong></li>
+                <li><strong>Bytes to Bits:</strong> Multiply by <strong>8</strong> | <strong>Bits to Bytes:</strong> Divide by <strong>8</strong></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 2. INTERACTIVE EXPLORER TOOL -->
+    <section style="margin-bottom: 40px; background-color: #f9f9f9; padding: 20px; border-radius: 8px; border: 1px solid #dddddd;">
+        <h2 style="color: #007BA6; margin-top: 0;">2. Interactive Storage Converter Playground</h2>
+        <p style="color: #00796B; font-weight: 600;">Instruction: Enter a quantity and select a starting unit to explore how it converts into other IEC binary measurements.</p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: center; margin-bottom: 15px;">
+            <label for="explorerInput" style="font-weight: bold; color: #333333;">Value:</label>
+            <input type="number" id="explorerInput" value="1" min="0" style="padding: 8px; border: 1px solid #007BA6; border-radius: 4px; font-size: 16px; width: 120px;" oninput="updateExplorer()">
+
+            <label for="explorerUnit" style="font-weight: bold; color: #333333;">Unit:</label>
+            <select id="explorerUnit" style="padding: 8px; border: 1px solid #007BA6; border-radius: 4px; font-size: 16px;" onchange="updateExplorer()">
+                <option value="B">Bytes (B)</option>
+                <option value="KiB">Kibibytes (KiB)</option>
+                <option value="MiB" selected>Mebibytes (MiB)</option>
+                <option value="GiB">Gibibytes (GiB)</option>
+                <option value="TiB">Tebibytes (TiB)</option>
+            </select>
+        </div>
+
+        <div id="explorerResult" style="background-color: #ffffff; padding: 15px; border-radius: 6px; border: 1px solid #cccccc; font-family: monospace; font-size: 15px; color: #333333;">
+            <!-- Output dynamically generated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- 3. PRACTICE CHALLENGES -->
+    <section style="margin-bottom: 40px;">
+        <h2 style="color: #007BA6;">3. Step-by-Step Practice Calculations</h2>
+        <p style="color: #00796B; font-weight: 600;">Instruction: Work out the answers in your head or on paper, type your numerical answer into the box, and click "Check Answer".</p>
+
+        <!-- QUESTION 1 -->
+        <div style="background-color: #ffffff; border: 1px solid #007BA6; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+            <h3 style="color: #007BA6; margin-top: 0;">Question 1: KiB to Bytes</h3>
+            <p style="margin-bottom: 15px;">Convert <strong>3 KiB</strong> into <strong>Bytes</strong>.</p>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <input type="number" id="q1_input" placeholder="Type answer here" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; width: 180px;">
+                <span style="font-weight: bold;">Bytes</span>
+                <button onclick="checkQ1()" style="background-color: #007BA6; color: #ffffff; border: none; padding: 9px 18px; font-size: 15px; border-radius: 4px; cursor: pointer; font-weight: bold;">Check Answer</button>
+            </div>
+            <div id="q1_feedback" style="margin-top: 15px; display: none;"></div>
+        </div>
+
+        <!-- QUESTION 2 -->
+        <div style="background-color: #ffffff; border: 1px solid #007BA6; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+            <h3 style="color: #007BA6; margin-top: 0;">Question 2: MiB to GiB</h3>
+            <p style="margin-bottom: 15px;">Convert <strong>2,048 MiB</strong> into <strong>GiB</strong>.</p>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <input type="number" id="q2_input" placeholder="Type answer here" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; width: 180px;">
+                <span style="font-weight: bold;">GiB</span>
+                <button onclick="checkQ2()" style="background-color: #007BA6; color: #ffffff; border: none; padding: 9px 18px; font-size: 15px; border-radius: 4px; cursor: pointer; font-weight: bold;">Check Answer</button>
+            </div>
+            <div id="q2_feedback" style="margin-top: 15px; display: none;"></div>
+        </div>
+
+        <!-- QUESTION 3 -->
+        <div style="background-color: #ffffff; border: 1px solid #007BA6; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+            <h3 style="color: #007BA6; margin-top: 0;">Question 3: GiB to MiB</h3>
+            <p style="margin-bottom: 15px;">A video game file requires <strong>4 GiB</strong> of space. How many <strong>MiB</strong> is this?</p>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <input type="number" id="q3_input" placeholder="Type answer here" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; width: 180px;">
+                <span style="font-weight: bold;">MiB</span>
+                <button onclick="checkQ3()" style="background-color: #007BA6; color: #ffffff; border: none; padding: 9px 18px; font-size: 15px; border-radius: 4px; cursor: pointer; font-weight: bold;">Check Answer</button>
+            </div>
+            <div id="q3_feedback" style="margin-top: 15px; display: none;"></div>
+        </div>
+
+        <!-- QUESTION 4 -->
+        <div style="background-color: #ffffff; border: 1px solid #007BA6; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+            <h3 style="color: #007BA6; margin-top: 0;">Question 4: Bits to Bytes</h3>
+            <p style="margin-bottom: 15px;">Convert <strong>64 bits</strong> into <strong>Bytes</strong>.</p>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <input type="number" id="q4_input" placeholder="Type answer here" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; width: 180px;">
+                <span style="font-weight: bold;">Bytes</span>
+                <button onclick="checkQ4()" style="background-color: #007BA6; color: #ffffff; border: none; padding: 9px 18px; font-size: 15px; border-radius: 4px; cursor: pointer; font-weight: bold;">Check Answer</button>
+            </div>
+            <div id="q4_feedback" style="margin-top: 15px; display: none;"></div>
+        </div>
+    </section>
+
+    <!-- 4. REAL-WORLD SCENARIO TASK -->
+    <section style="margin-bottom: 40px; background-color: #e0f2f1; padding: 25px; border-radius: 8px; border: 2px solid #00796B;">
+        <h2 style="color: #007BA6; margin-top: 0;">4. Real-World Storage Problem</h2>
+        <p style="color: #00796B; font-weight: bold;">Instruction: Apply your knowledge to solve this practical storage scenario.</p>
+
+        <div style="background-color: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #00796B; margin-top: 15px;">
+            <p style="margin-top: 0;"><strong>Scenario:</strong> You want to install a software package that requires <strong>3 GiB</strong> of available storage. Your USB flash drive has <strong>2,500 MiB</strong> of free space available.</p>
+            
+            <p style="font-weight: bold; color: #007BA6;">Will the software fit on your USB drive?</p>
+
+            <div style="margin-bottom: 10px;">
+                <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                    <input type="radio" name="scenario_opt" value="A"> <strong>A) Yes</strong> — because 2,500 MiB is larger than 3 GiB.
+                </label>
+                <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                    <input type="radio" name="scenario_opt" value="B"> <strong>B) No</strong> — because 3 GiB equals 3,072 MiB, so you are short by 572 MiB.
+                </label>
+                <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                    <input type="radio" name="scenario_opt" value="C"> <strong>C) No</strong> — because 3 GiB equals 30,000 MiB, so you need much more space.
+                </label>
+            </div>
+
+            <button onclick="checkScenario()" style="background-color: #00796B; color: #ffffff; border: none; padding: 9px 18px; font-size: 15px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px;">Submit Decision</button>
+
+            <div id="scenario_feedback" style="margin-top: 15px; display: none;"></div>
+        </div>
+    </section>
+
+</div>
+
+<!-- JAVASCRIPT LOGIC -->
+<script>
+    // 1. Explorer Playground Dynamic Updates
+    function updateExplorer() {
+        const val = parseFloat(document.getElementById('explorerInput').value) || 0;
+        const unit = document.getElementById('explorerUnit').value;
+        const out = document.getElementById('explorerResult');
+
+        let bytes = 0;
+        if (unit === 'B') bytes = val;
+        else if (unit === 'KiB') bytes = val * 1024;
+        else if (unit === 'MiB') bytes = val * 1024 * 1024;
+        else if (unit === 'GiB') bytes = val * 1024 * 1024 * 1024;
+        else if (unit === 'TiB') bytes = val * 1024 * 1024 * 1024 * 1024;
+
+        const bits = bytes * 8;
+        const kib = bytes / 1024;
+        const mib = kib / 1024;
+        const gib = mib / 1024;
+        const tib = gib / 1024;
+
+        out.innerHTML = `
+            <strong>Converted Breakdown for ${val.toLocaleString()} ${unit}:</strong><br>
+            • Bits: <strong>${bits.toLocaleString()} b</strong> (${val} ${unit} × 8)<br>
+            • Bytes: <strong>${bytes.toLocaleString()} B</strong><br>
+            • Kibibytes: <strong>${kib.toLocaleString(undefined, {maximumFractionDigits: 4})} KiB</strong><br>
+            • Mebibytes: <strong>${mib.toLocaleString(undefined, {maximumFractionDigits: 4})} MiB</strong><br>
+            • Gibibytes: <strong>${gib.toLocaleString(undefined, {maximumFractionDigits: 4})} GiB</strong><br>
+            • Tebibytes: <strong>${tib.toLocaleString(undefined, {maximumFractionDigits: 6})} TiB</strong>
+        `;
+    }
+
+    // Initialize Explorer on Load
+    updateExplorer();
+
+    // Helper function for feedback rendering
+    function displayFeedback(elemId, isCorrect, correctText, incorrectText) {
+        const el = document.getElementById(elemId);
+        el.style.display = "block";
+        el.style.padding = "12px 15px";
+        el.style.borderRadius = "6px";
+        
+        if (isCorrect) {
+            el.style.backgroundColor = "#e8f5e9";
+            el.style.border = "1px solid #2e7d32";
+            el.style.color = "#1b5e20";
+            el.innerHTML = "<strong>✅ Spot on!</strong> " + correctText;
+        } else {
+            el.style.backgroundColor = "#ffebee";
+            el.style.border = "1px solid #c62828";
+            el.style.color = "#b71c1c";
+            el.innerHTML = "<strong>❌ Not quite.</strong> " + incorrectText;
+        }
+    }
+
+    // Question 1 Check
+    function checkQ1() {
+        const val = parseFloat(document.getElementById('q1_input').value);
+        if (val === 3072) {
+            displayFeedback('q1_feedback', true, 
+                "3 KiB = 3 × 1,024 = <strong>3,072 Bytes</strong>. Great work converting down to Bytes!",
+                ""
+            );
+        } else if (val === 3000) {
+            displayFeedback('q1_feedback', false, "", 
+                "You multiplied by 1,000 (decimal standard). In Computer Science IEC standards, 1 KiB = <strong>1,024 Bytes</strong>. Try: 3 × 1,024 = <strong>3,072 Bytes</strong>."
+            );
+        } else {
+            displayFeedback('q1_feedback', false, "", 
+                "To convert KiB DOWN to Bytes, multiply by 1,024. <br>Calculation: 3 × 1,024 = <strong>3,072 Bytes</strong>."
+            );
+        }
+    }
+
+    // Question 2 Check
+    function checkQ2() {
+        const val = parseFloat(document.getElementById('q2_input').value);
+        if (val === 2) {
+            displayFeedback('q2_feedback', true, 
+                "2,048 MiB ÷ 1,024 = <strong>2 GiB</strong>. Excellent job converting UP to a larger unit!",
+                ""
+            );
+        } else if (val === 2.048 || val === 2048000) {
+            displayFeedback('q2_feedback', false, "", 
+                "Remember to divide by 1,024 (IEC binary prefix), not 1,000. <br>Calculation: 2,048 ÷ 1,024 = <strong>2 GiB</strong>."
+            );
+        } else {
+            displayFeedback('q2_feedback', false, "", 
+                "To convert MiB UP to GiB, divide by 1,024. <br>Calculation: 2,048 ÷ 1,024 = <strong>2 GiB</strong>."
+            );
+        }
+    }
+
+    // Question 3 Check
+    function checkQ3() {
+        const val = parseFloat(document.getElementById('q3_input').value);
+        if (val === 4096) {
+            displayFeedback('q3_feedback', true, 
+                "4 GiB × 1,024 = <strong>4,096 MiB</strong>. Fantastic calculation!",
+                ""
+            );
+        } else if (val === 4000) {
+            displayFeedback('q3_feedback', false, "", 
+                "You multiplied by 1,000. Remember IEC binary units double-check using 1,024! <br>Calculation: 4 × 1,024 = <strong>4,096 MiB</strong>."
+            );
+        } else {
+            displayFeedback('q3_feedback', false, "", 
+                "To convert GiB DOWN to MiB, multiply by 1,024. <br>Calculation: 4 × 1,024 = <strong>4,096 MiB</strong>."
+            );
+        }
+    }
+
+    // Question 4 Check
+    function checkQ4() {
+        const val = parseFloat(document.getElementById('q4_input').value);
+        if (val === 8) {
+            displayFeedback('q4_feedback', true, 
+                "64 bits ÷ 8 = <strong>8 Bytes</strong>. Correct! There are always 8 bits in 1 Byte.",
+                ""
+            );
+        } else {
+            displayFeedback('q4_feedback', false, "", 
+                "To convert bits to Bytes, divide by 8 because 1 Byte = 8 bits. <br>Calculation: 64 ÷ 8 = <strong>8 Bytes</strong>."
+            );
+        }
+    }
+
+    // Real-World Scenario Check
+    function checkScenario() {
+        const selected = document.querySelector('input[name="scenario_opt"]:checked');
+        if (!selected) {
+            alert("Please select an option before submitting!");
+            return;
+        }
+
+        if (selected.value === 'B') {
+            displayFeedback('scenario_feedback', true, 
+                "3 GiB = 3 × 1,024 = 3,072 MiB. Since your USB drive only has 2,500 MiB, it is too small by 572 MiB!",
+                ""
+            );
+        } else if (selected.value === 'A') {
+            displayFeedback('scenario_feedback', false, "", 
+                "Be careful: 3 GiB is equal to <strong>3,072 MiB</strong> (3 × 1,024). Because 2,500 MiB is smaller than 3,072 MiB, the software will not fit!"
+            );
+        } else if (selected.value === 'C') {
+            displayFeedback('scenario_feedback', false, "", 
+                "Not quite. In IEC binary prefixes, 1 GiB = 1,024 MiB (not 10,000 MiB). So 3 GiB = 3,072 MiB. The drive is short by 572 MiB."
+            );
+        }
+    }
+</script>
