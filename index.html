@@ -2,169 +2,164 @@
 
     <!-- HEADER SECTION -->
     <header style="border-bottom: 3px solid #007BA6; padding-bottom: 10px; margin-bottom: 30px;">
-        <h1 style="color: #007BA6; margin-bottom: 5px;">Week 3 Develop: Binary Storage Units (IEC Standards)</h1>
-        <p style="color: #00796B; font-weight: bold; font-style: italic; margin-top: 0;">Instruction: Complete these interactive practice tasks to master converting between IEC binary storage units (KiB, MiB, GiB, TiB). (Est. Time: 30 mins)</p>
+        <h1 style="color: #007BA6; margin-bottom: 5px;">Week 1 Develop: Binary &amp; Denary Conversion Practice</h1>
+        <p style="color: #00796B; font-weight: bold; font-style: italic; margin-top: 0;">Instruction: Use this interactive workspace to practise and master converting between binary and denary numbers both ways. (Est. Time: 30 mins)</p>
     </header>
 
-    <!-- 1. QUICK REFERENCE & RULES -->
+    <!-- 1. KEY RECAP & CONVERSION TABLES -->
     <section style="margin-bottom: 35px;">
-        <h2 style="color: #007BA6;">1. Quick Reference: IEC Binary Prefixes</h2>
-        <p>In Computer Science, we use <strong style="color: #C62828;">IEC standard binary prefixes</strong> based on powers of 2 (<strong style="color: #C62828;">$2^{10} = 1024$</strong>), rather than decimal multiples of 1000.</p>
+        <h2 style="color: #007BA6;">1. Quick Conversion Rules Recap</h2>
+        <p>In Year 9 Computer Science, we focus on <strong style="color: #C62828;">8-bit binary numbers</strong> (1 byte). The 8 place values double each time from right to left:</p>
 
-        <!-- TABLE OF UNITS -->
+        <!-- PLACE VALUE TABLE -->
         <div style="overflow-x: auto; margin: 20px 0;">
-            <table style="width: 100%; border-collapse: collapse; text-align: left; border: 2px solid #007BA6;">
+            <table style="width: 100%; border-collapse: collapse; text-align: center; border: 2px solid #007BA6;">
                 <thead>
-                    <tr style="background-color: #007BA6; color: #ffffff;">
-                        <th style="padding: 10px; border: 1px solid #007BA6;">Unit Name</th>
-                        <th style="padding: 10px; border: 1px solid #007BA6;">Abbreviation</th>
-                        <th style="padding: 10px; border: 1px solid #007BA6;">Equivalent In Next Unit Down</th>
+                    <tr style="background-color: #007BA6; color: #ffffff; font-weight: bold;">
+                        <td style="padding: 10px; border: 1px solid #007BA6;">128</td>
+                        <td style="padding: 10px; border: 1px solid #007BA6;">64</td>
+                        <td style="padding: 10px; border: 1px solid #007BA6;">32</td>
+                        <td style="padding: 10px; border: 1px solid #007BA6;">16</td>
+                        <td style="padding: 10px; border: 1px solid #007BA6;">8</td>
+                        <td style="padding: 10px; border: 1px solid #007BA6;">4</td>
+                        <td style="padding: 10px; border: 1px solid #007BA6;">2</td>
+                        <td style="padding: 10px; border: 1px solid #007BA6;">1</td>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr style="background-color: #ffffff;">
-                        <td style="padding: 10px; border: 1px solid #cccccc;"><strong style="color: #C62828;">Byte</strong></td>
-                        <td style="padding: 10px; border: 1px solid #cccccc;">B</td>
-                        <td style="padding: 10px; border: 1px solid #cccccc;">8 Bits</td>
-                    </tr>
-                    <tr style="background-color: #f9f9f9;">
-                        <td style="padding: 10px; border: 1px solid #cccccc;"><strong style="color: #C62828;">Kibibyte</strong></td>
-                        <td style="padding: 10px; border: 1px solid #cccccc;">KiB</td>
-                        <td style="padding: 10px; border: 1px solid #cccccc;">1,024 Bytes</td>
-                    </tr>
-                    <tr style="background-color: #ffffff;">
-                        <td style="padding: 10px; border: 1px solid #cccccc;"><strong style="color: #C62828;">Mebibyte</strong></td>
-                        <td style="padding: 10px; border: 1px solid #cccccc;">MiB</td>
-                        <td style="padding: 10px; border: 1px solid #cccccc;">1,024 Kibibytes (KiB)</td>
-                    </tr>
-                    <tr style="background-color: #f9f9f9;">
-                        <td style="padding: 10px; border: 1px solid #cccccc;"><strong style="color: #C62828;">Gibibyte</strong></td>
-                        <td style="padding: 10px; border: 1px solid #cccccc;">GiB</td>
-                        <td style="padding: 10px; border: 1px solid #cccccc;">1,024 Mebibytes (MiB)</td>
-                    </tr>
-                    <tr style="background-color: #ffffff;">
-                        <td style="padding: 10px; border: 1px solid #cccccc;"><strong style="color: #C62828;">Tebibyte</strong></td>
-                        <td style="padding: 10px; border: 1px solid #cccccc;">TiB</td>
-                        <td style="padding: 10px; border: 1px solid #cccccc;">1,024 Gibibytes (GiB)</td>
-                    </tr>
-                </tbody>
             </table>
         </div>
 
-        <!-- RULE BOX -->
-        <div style="background-color: #eef7fa; padding: 20px; border-radius: 8px; border-left: 5px solid #007BA6; margin-top: 20px;">
-            <h3 style="margin-top: 0; color: #007BA6;">The Golden Conversion Rule</h3>
-            <ul style="margin: 0; padding-left: 20px; line-height: 1.8;">
-                <li><strong>Converting DOWN to a smaller unit</strong> (e.g., GiB $\rightarrow$ MiB): <strong style="color: #C62828;">MULTIPLY by 1,024</strong></li>
-                <li><strong>Converting UP to a larger unit</strong> (e.g., KiB $\rightarrow$ MiB): <strong style="color: #C62828;">DIVIDE by 1,024</strong></li>
-                <li><strong>Bytes to Bits:</strong> Multiply by <strong>8</strong> | <strong>Bits to Bytes:</strong> Divide by <strong>8</strong></li>
-            </ul>
+        <!-- RULE BOXES -->
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px;">
+            <div style="flex: 1; min-width: 280px; background-color: #eef7fa; padding: 20px; border-radius: 8px; border-left: 5px solid #007BA6;">
+                <h3 style="margin-top: 0; color: #007BA6;">Binary to Denary</h3>
+                <p style="margin-bottom: 0;">Add together all place values where there is a <strong style="color: #C62828;">1</strong> underneath.</p>
+            </div>
+            <div style="flex: 1; min-width: 280px; background-color: #eef7fa; padding: 20px; border-radius: 8px; border-left: 5px solid #007BA6;">
+                <h3 style="margin-top: 0; color: #007BA6;">Denary to Binary</h3>
+                <p style="margin-bottom: 0;">Subtract the largest place value that fits from left to right, placing a <strong style="color: #C62828;">1</strong> if it fits and a <strong style="color: #C62828;">0</strong> if it does not.</p>
+            </div>
         </div>
     </section>
 
-    <!-- 2. INTERACTIVE EXPLORER TOOL -->
+    <!-- 2. INTERACTIVE CONVERSION EXPLORER -->
     <section style="margin-bottom: 40px; background-color: #f9f9f9; padding: 20px; border-radius: 8px; border: 1px solid #dddddd;">
-        <h2 style="color: #007BA6; margin-top: 0;">2. Interactive Storage Converter Playground</h2>
-        <p style="color: #00796B; font-weight: 600;">Instruction: Enter a quantity and select a starting unit to explore how it converts into other IEC binary measurements.</p>
+        <h2 style="color: #007BA6; margin-top: 0;">2. Interactive 8-Bit Binary Switch Grid</h2>
+        <p style="color: #00796B; font-weight: 600;">Instruction: Click on the 1s and 0s below to flip the transistors ON or OFF. Watch how the total denary value changes automatically.</p>
 
-        <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: center; margin-bottom: 15px;">
-            <label for="explorerInput" style="font-weight: bold; color: #333333;">Value:</label>
-            <input type="number" id="explorerInput" value="1" min="0" style="padding: 8px; border: 1px solid #007BA6; border-radius: 4px; font-size: 16px; width: 120px;" oninput="updateExplorer()">
-
-            <label for="explorerUnit" style="font-weight: bold; color: #333333;">Unit:</label>
-            <select id="explorerUnit" style="padding: 8px; border: 1px solid #007BA6; border-radius: 4px; font-size: 16px;" onchange="updateExplorer()">
-                <option value="B">Bytes (B)</option>
-                <option value="KiB">Kibibytes (KiB)</option>
-                <option value="MiB" selected>Mebibytes (MiB)</option>
-                <option value="GiB">Gibibytes (GiB)</option>
-                <option value="TiB">Tebibytes (TiB)</option>
-            </select>
+        <!-- SWITCH GRID -->
+        <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 8px; margin: 25px 0;">
+            <div style="text-align: center;">
+                <div style="font-weight: bold; color: #007BA6; margin-bottom: 5px;">128</div>
+                <button id="bit7" onclick="toggleBit(7)" style="width: 55px; height: 55px; font-size: 22px; font-weight: bold; color: #ffffff; background-color: #007BA6; border: none; border-radius: 6px; cursor: pointer;">0</button>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-weight: bold; color: #007BA6; margin-bottom: 5px;">64</div>
+                <button id="bit6" onclick="toggleBit(6)" style="width: 55px; height: 55px; font-size: 22px; font-weight: bold; color: #ffffff; background-color: #007BA6; border: none; border-radius: 6px; cursor: pointer;">0</button>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-weight: bold; color: #007BA6; margin-bottom: 5px;">32</div>
+                <button id="bit5" onclick="toggleBit(5)" style="width: 55px; height: 55px; font-size: 22px; font-weight: bold; color: #ffffff; background-color: #007BA6; border: none; border-radius: 6px; cursor: pointer;">0</button>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-weight: bold; color: #007BA6; margin-bottom: 5px;">16</div>
+                <button id="bit4" onclick="toggleBit(4)" style="width: 55px; height: 55px; font-size: 22px; font-weight: bold; color: #ffffff; background-color: #007BA6; border: none; border-radius: 6px; cursor: pointer;">0</button>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-weight: bold; color: #007BA6; margin-bottom: 5px;">8</div>
+                <button id="bit3" onclick="toggleBit(3)" style="width: 55px; height: 55px; font-size: 22px; font-weight: bold; color: #ffffff; background-color: #007BA6; border: none; border-radius: 6px; cursor: pointer;">0</button>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-weight: bold; color: #007BA6; margin-bottom: 5px;">4</div>
+                <button id="bit2" onclick="toggleBit(2)" style="width: 55px; height: 55px; font-size: 22px; font-weight: bold; color: #ffffff; background-color: #007BA6; border: none; border-radius: 6px; cursor: pointer;">0</button>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-weight: bold; color: #007BA6; margin-bottom: 5px;">2</div>
+                <button id="bit1" onclick="toggleBit(1)" style="width: 55px; height: 55px; font-size: 22px; font-weight: bold; color: #ffffff; background-color: #007BA6; border: none; border-radius: 6px; cursor: pointer;">0</button>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-weight: bold; color: #007BA6; margin-bottom: 5px;">1</div>
+                <button id="bit0" onclick="toggleBit(0)" style="width: 55px; height: 55px; font-size: 22px; font-weight: bold; color: #ffffff; background-color: #007BA6; border: none; border-radius: 6px; cursor: pointer;">0</button>
+            </div>
         </div>
 
-        <div id="explorerResult" style="background-color: #ffffff; padding: 15px; border-radius: 6px; border: 1px solid #cccccc; font-family: monospace; font-size: 15px; color: #333333;">
-            <!-- Output dynamically generated by JavaScript -->
+        <div style="background-color: #ffffff; padding: 15px; border-radius: 6px; border: 1px solid #cccccc; text-align: center; font-size: 18px;">
+            Current Binary Byte: <strong id="binaryStringDisplay" style="color: #C62828; font-family: monospace;">00000000</strong> &nbsp;|&nbsp; 
+            Denary Total: <strong id="denarySumDisplay" style="color: #007BA6;">0</strong>
         </div>
     </section>
 
-    <!-- 3. PRACTICE CHALLENGES -->
+    <!-- 3. INTERACTIVE PRACTICE QUESTIONS -->
     <section style="margin-bottom: 40px;">
-        <h2 style="color: #007BA6;">3. Step-by-Step Practice Calculations</h2>
-        <p style="color: #00796B; font-weight: 600;">Instruction: Work out the answers in your head or on paper, type your numerical answer into the box, and click "Check Answer".</p>
+        <h2 style="color: #007BA6;">3. Practice Calculations</h2>
+        <p style="color: #00796B; font-weight: 600;">Instruction: Complete the conversions below. Type your answer and click "Check Answer" for instant feedback.</p>
 
-        <!-- QUESTION 1 -->
+        <!-- QUESTION 1: BINARY TO DENARY -->
         <div style="background-color: #ffffff; border: 1px solid #007BA6; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
-            <h3 style="color: #007BA6; margin-top: 0;">Question 1: KiB to Bytes</h3>
-            <p style="margin-bottom: 15px;">Convert <strong>3 KiB</strong> into <strong>Bytes</strong>.</p>
+            <h3 style="color: #007BA6; margin-top: 0;">Question 1: Binary to Denary</h3>
+            <p style="margin-bottom: 15px;">Convert the binary number <strong style="font-family: monospace; font-size: 18px;">00101100</strong> into denary.</p>
             <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                <input type="number" id="q1_input" placeholder="Type answer here" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; width: 180px;">
-                <span style="font-weight: bold;">Bytes</span>
+                <input type="number" id="q1_input" placeholder="Enter denary number" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; width: 200px;">
                 <button onclick="checkQ1()" style="background-color: #007BA6; color: #ffffff; border: none; padding: 9px 18px; font-size: 15px; border-radius: 4px; cursor: pointer; font-weight: bold;">Check Answer</button>
             </div>
             <div id="q1_feedback" style="margin-top: 15px; display: none;"></div>
         </div>
 
-        <!-- QUESTION 2 -->
+        <!-- QUESTION 2: BINARY TO DENARY -->
         <div style="background-color: #ffffff; border: 1px solid #007BA6; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
-            <h3 style="color: #007BA6; margin-top: 0;">Question 2: MiB to GiB</h3>
-            <p style="margin-bottom: 15px;">Convert <strong>2,048 MiB</strong> into <strong>GiB</strong>.</p>
+            <h3 style="color: #007BA6; margin-top: 0;">Question 2: Binary to Denary</h3>
+            <p style="margin-bottom: 15px;">Convert the binary number <strong style="font-family: monospace; font-size: 18px;">10000001</strong> into denary.</p>
             <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                <input type="number" id="q2_input" placeholder="Type answer here" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; width: 180px;">
-                <span style="font-weight: bold;">GiB</span>
+                <input type="number" id="q2_input" placeholder="Enter denary number" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; width: 200px;">
                 <button onclick="checkQ2()" style="background-color: #007BA6; color: #ffffff; border: none; padding: 9px 18px; font-size: 15px; border-radius: 4px; cursor: pointer; font-weight: bold;">Check Answer</button>
             </div>
             <div id="q2_feedback" style="margin-top: 15px; display: none;"></div>
         </div>
 
-        <!-- QUESTION 3 -->
+        <!-- QUESTION 3: DENARY TO BINARY -->
         <div style="background-color: #ffffff; border: 1px solid #007BA6; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
-            <h3 style="color: #007BA6; margin-top: 0;">Question 3: GiB to MiB</h3>
-            <p style="margin-bottom: 15px;">A video game file requires <strong>4 GiB</strong> of space. How many <strong>MiB</strong> is this?</p>
+            <h3 style="color: #007BA6; margin-top: 0;">Question 3: Denary to Binary</h3>
+            <p style="margin-bottom: 15px;">Convert the denary number <strong>45</strong> into an 8-bit binary number.</p>
             <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                <input type="number" id="q3_input" placeholder="Type answer here" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; width: 180px;">
-                <span style="font-weight: bold;">MiB</span>
+                <input type="text" id="q3_input" placeholder="Enter 8-bit binary (e.g. 00000000)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; width: 220px; font-family: monospace;">
                 <button onclick="checkQ3()" style="background-color: #007BA6; color: #ffffff; border: none; padding: 9px 18px; font-size: 15px; border-radius: 4px; cursor: pointer; font-weight: bold;">Check Answer</button>
             </div>
             <div id="q3_feedback" style="margin-top: 15px; display: none;"></div>
         </div>
 
-        <!-- QUESTION 4 -->
+        <!-- QUESTION 4: DENARY TO BINARY -->
         <div style="background-color: #ffffff; border: 1px solid #007BA6; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
-            <h3 style="color: #007BA6; margin-top: 0;">Question 4: Bits to Bytes</h3>
-            <p style="margin-bottom: 15px;">Convert <strong>64 bits</strong> into <strong>Bytes</strong>.</p>
+            <h3 style="color: #007BA6; margin-top: 0;">Question 4: Denary to Binary</h3>
+            <p style="margin-bottom: 15px;">Convert the denary number <strong>200</strong> into an 8-bit binary number.</p>
             <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                <input type="number" id="q4_input" placeholder="Type answer here" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; width: 180px;">
-                <span style="font-weight: bold;">Bytes</span>
+                <input type="text" id="q4_input" placeholder="Enter 8-bit binary (e.g. 00000000)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; width: 220px; font-family: monospace;">
                 <button onclick="checkQ4()" style="background-color: #007BA6; color: #ffffff; border: none; padding: 9px 18px; font-size: 15px; border-radius: 4px; cursor: pointer; font-weight: bold;">Check Answer</button>
             </div>
             <div id="q4_feedback" style="margin-top: 15px; display: none;"></div>
         </div>
     </section>
 
-    <!-- 4. REAL-WORLD SCENARIO TASK -->
-    <section style="margin-bottom: 40px; background-color: #e0f2f1; padding: 25px; border-radius: 8px; border: 2px solid #00796B;">
-        <h2 style="color: #007BA6; margin-top: 0;">4. Real-World Storage Problem</h2>
-        <p style="color: #00796B; font-weight: bold;">Instruction: Apply your knowledge to solve this practical storage scenario.</p>
+    <!-- 4. REAL-WORLD THINKING TASK -->
+    <section style="background-color: #e0f2f1; padding: 25px; border-radius: 8px; border: 2px solid #00796B;">
+        <h2 style="color: #007BA6; margin-top: 0;">4. Applying Binary to Real Systems</h2>
+        <p style="color: #00796B; font-weight: bold;">Instruction: Think about why binary limits exist in digital systems and answer the question below.</p>
+        
+        <p>An 8-bit binary byte can represent values from 0 up to 255 (a total of 256 different numbers). What happens if a computer tries to add 1 to 255 in an 8-bit register?</p>
 
-        <div style="background-color: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #00796B; margin-top: 15px;">
-            <p style="margin-top: 0;"><strong>Scenario:</strong> You want to install a software package that requires <strong>3 GiB</strong> of available storage. Your USB flash drive has <strong>2,500 MiB</strong> of free space available.</p>
+        <div style="background-color: #ffffff; padding: 15px; border-radius: 6px; border: 1px solid #00796B; margin-top: 15px;">
+            <label style="display: block; margin-bottom: 10px; cursor: pointer;">
+                <input type="radio" name="overflow_opt" value="A"> A) The number becomes 256 without any problems.
+            </label>
+            <label style="display: block; margin-bottom: 10px; cursor: pointer;">
+                <input type="radio" name="overflow_opt" value="B"> B) An <strong>overflow error</strong> occurs because 256 requires 9 bits (100000000), which will not fit in an 8-bit byte.
+            </label>
+            <label style="display: block; margin-bottom: 10px; cursor: pointer;">
+                <input type="radio" name="overflow_opt" value="C"> C) The computer automatically deletes the whole byte.
+            </label>
+
+            <button onclick="checkOverflow()" style="background-color: #00796B; color: #ffffff; border: none; padding: 9px 18px; font-size: 15px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px;">Submit Answer</button>
             
-            <p style="font-weight: bold; color: #007BA6;">Will the software fit on your USB drive?</p>
-
-            <div style="margin-bottom: 10px;">
-                <label style="display: block; margin-bottom: 8px; cursor: pointer;">
-                    <input type="radio" name="scenario_opt" value="A"> <strong>A) Yes</strong> — because 2,500 MiB is larger than 3 GiB.
-                </label>
-                <label style="display: block; margin-bottom: 8px; cursor: pointer;">
-                    <input type="radio" name="scenario_opt" value="B"> <strong>B) No</strong> — because 3 GiB equals 3,072 MiB, so you are short by 572 MiB.
-                </label>
-                <label style="display: block; margin-bottom: 8px; cursor: pointer;">
-                    <input type="radio" name="scenario_opt" value="C"> <strong>C) No</strong> — because 3 GiB equals 30,000 MiB, so you need much more space.
-                </label>
-            </div>
-
-            <button onclick="checkScenario()" style="background-color: #00796B; color: #ffffff; border: none; padding: 9px 18px; font-size: 15px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px;">Submit Decision</button>
-
-            <div id="scenario_feedback" style="margin-top: 15px; display: none;"></div>
+            <div id="overflow_feedback" style="margin-top: 15px; display: none;"></div>
         </div>
     </section>
 
@@ -172,41 +167,33 @@
 
 <!-- JAVASCRIPT LOGIC -->
 <script>
-    // 1. Explorer Playground Dynamic Updates
-    function updateExplorer() {
-        const val = parseFloat(document.getElementById('explorerInput').value) || 0;
-        const unit = document.getElementById('explorerUnit').value;
-        const out = document.getElementById('explorerResult');
+    // 1. SWITCH GRID INTERACTIVITY
+    const bitValues = [1, 2, 4, 8, 16, 32, 64, 128];
+    let bitStates = [0, 0, 0, 0, 0, 0, 0, 0];
 
-        let bytes = 0;
-        if (unit === 'B') bytes = val;
-        else if (unit === 'KiB') bytes = val * 1024;
-        else if (unit === 'MiB') bytes = val * 1024 * 1024;
-        else if (unit === 'GiB') bytes = val * 1024 * 1024 * 1024;
-        else if (unit === 'TiB') bytes = val * 1024 * 1024 * 1024 * 1024;
+    function toggleBit(index) {
+        bitStates[index] = bitStates[index] === 0 ? 1 : 0;
+        
+        const btn = document.getElementById('bit' + index);
+        btn.textContent = bitStates[index];
+        btn.style.backgroundColor = bitStates[index] === 1 ? '#C62828' : '#007BA6';
 
-        const bits = bytes * 8;
-        const kib = bytes / 1024;
-        const mib = kib / 1024;
-        const gib = mib / 1024;
-        const tib = gib / 1024;
+        // Calculate sum
+        let sum = 0;
+        let str = '';
+        for (let i = 7; i >= 0; i--) {
+            str += bitStates[i];
+            if (bitStates[i] === 1) {
+                sum += bitValues[i];
+            }
+        }
 
-        out.innerHTML = `
-            <strong>Converted Breakdown for ${val.toLocaleString()} ${unit}:</strong><br>
-            • Bits: <strong>${bits.toLocaleString()} b</strong> (${val} ${unit} × 8)<br>
-            • Bytes: <strong>${bytes.toLocaleString()} B</strong><br>
-            • Kibibytes: <strong>${kib.toLocaleString(undefined, {maximumFractionDigits: 4})} KiB</strong><br>
-            • Mebibytes: <strong>${mib.toLocaleString(undefined, {maximumFractionDigits: 4})} MiB</strong><br>
-            • Gibibytes: <strong>${gib.toLocaleString(undefined, {maximumFractionDigits: 4})} GiB</strong><br>
-            • Tebibytes: <strong>${tib.toLocaleString(undefined, {maximumFractionDigits: 6})} TiB</strong>
-        `;
+        document.getElementById('binaryStringDisplay').textContent = str;
+        document.getElementById('denarySumDisplay').textContent = sum;
     }
 
-    // Initialize Explorer on Load
-    updateExplorer();
-
     // Helper function for feedback rendering
-    function displayFeedback(elemId, isCorrect, correctText, incorrectText) {
+    function renderFeedback(elemId, isCorrect, correctMsg, incorrectMsg) {
         const el = document.getElementById(elemId);
         el.style.display = "block";
         el.style.padding = "12px 15px";
@@ -216,107 +203,95 @@
             el.style.backgroundColor = "#e8f5e9";
             el.style.border = "1px solid #2e7d32";
             el.style.color = "#1b5e20";
-            el.innerHTML = "<strong>✅ Spot on!</strong> " + correctText;
+            el.innerHTML = "<strong>Spot on!</strong> " + correctMsg;
         } else {
             el.style.backgroundColor = "#ffebee";
             el.style.border = "1px solid #c62828";
             el.style.color = "#b71c1c";
-            el.innerHTML = "<strong>❌ Not quite.</strong> " + incorrectText;
+            el.innerHTML = "<strong>Not quite.</strong> " + incorrectMsg;
         }
     }
 
     // Question 1 Check
     function checkQ1() {
-        const val = parseFloat(document.getElementById('q1_input').value);
-        if (val === 3072) {
-            displayFeedback('q1_feedback', true, 
-                "3 KiB = 3 × 1,024 = <strong>3,072 Bytes</strong>. Great work converting down to Bytes!",
+        const val = parseInt(document.getElementById('q1_input').value, 10);
+        if (val === 44) {
+            renderFeedback('q1_feedback', true,
+                "00101100 = 32 + 8 + 4 = <strong>44</strong>. Great calculation!",
                 ""
             );
-        } else if (val === 3000) {
-            displayFeedback('q1_feedback', false, "", 
-                "You multiplied by 1,000 (decimal standard). In Computer Science IEC standards, 1 KiB = <strong>1,024 Bytes</strong>. Try: 3 × 1,024 = <strong>3,072 Bytes</strong>."
-            );
         } else {
-            displayFeedback('q1_feedback', false, "", 
-                "To convert KiB DOWN to Bytes, multiply by 1,024. <br>Calculation: 3 × 1,024 = <strong>3,072 Bytes</strong>."
+            renderFeedback('q1_feedback', false, "",
+                "Place values with 1s: 32 + 8 + 4 = <strong>44</strong>. Double check your addition and try again!"
             );
         }
     }
 
     // Question 2 Check
     function checkQ2() {
-        const val = parseFloat(document.getElementById('q2_input').value);
-        if (val === 2) {
-            displayFeedback('q2_feedback', true, 
-                "2,048 MiB ÷ 1,024 = <strong>2 GiB</strong>. Excellent job converting UP to a larger unit!",
+        const val = parseInt(document.getElementById('q2_input').value, 10);
+        if (val === 129) {
+            renderFeedback('q2_feedback', true,
+                "10000001 = 128 + 1 = <strong>129</strong>. Perfect job!",
                 ""
             );
-        } else if (val === 2.048 || val === 2048000) {
-            displayFeedback('q2_feedback', false, "", 
-                "Remember to divide by 1,024 (IEC binary prefix), not 1,000. <br>Calculation: 2,048 ÷ 1,024 = <strong>2 GiB</strong>."
-            );
         } else {
-            displayFeedback('q2_feedback', false, "", 
-                "To convert MiB UP to GiB, divide by 1,024. <br>Calculation: 2,048 ÷ 1,024 = <strong>2 GiB</strong>."
+            renderFeedback('q2_feedback', false, "",
+                "Place values with 1s: 128 + 1 = <strong>129</strong>. Check which columns have a 1 in them."
             );
         }
     }
 
     // Question 3 Check
     function checkQ3() {
-        const val = parseFloat(document.getElementById('q3_input').value);
-        if (val === 4096) {
-            displayFeedback('q3_feedback', true, 
-                "4 GiB × 1,024 = <strong>4,096 MiB</strong>. Fantastic calculation!",
+        const raw = document.getElementById('q3_input').value.trim();
+        if (raw === '00101101') {
+            renderFeedback('q3_feedback', true,
+                "45 = 32 + 8 + 4 + 1, which translates to <strong>00101101</strong> in binary.",
                 ""
             );
-        } else if (val === 4000) {
-            displayFeedback('q3_feedback', false, "", 
-                "You multiplied by 1,000. Remember IEC binary units double-check using 1,024! <br>Calculation: 4 × 1,024 = <strong>4,096 MiB</strong>."
+        } else if (raw === '101101') {
+            renderFeedback('q3_feedback', false, "",
+                "Your binary digits are correct, but remember to include leading zeros to make a full <strong>8-bit byte</strong>: 00101101."
             );
         } else {
-            displayFeedback('q3_feedback', false, "", 
-                "To convert GiB DOWN to MiB, multiply by 1,024. <br>Calculation: 4 × 1,024 = <strong>4,096 MiB</strong>."
+            renderFeedback('q3_feedback', false, "",
+                "To make 45: 32 fits (1), remainder 13. 8 fits (1), remainder 5. 4 fits (1), remainder 1. 1 fits (1). The 8-bit binary string is <strong>00101101</strong>."
             );
         }
     }
 
     // Question 4 Check
     function checkQ4() {
-        const val = parseFloat(document.getElementById('q4_input').value);
-        if (val === 8) {
-            displayFeedback('q4_feedback', true, 
-                "64 bits ÷ 8 = <strong>8 Bytes</strong>. Correct! There are always 8 bits in 1 Byte.",
+        const raw = document.getElementById('q4_input').value.trim();
+        if (raw === '11001000') {
+            renderFeedback('q4_feedback', true,
+                "200 = 128 + 64 + 8, which translates to <strong>11001000</strong> in binary. Excellent work!",
                 ""
             );
         } else {
-            displayFeedback('q4_feedback', false, "", 
-                "To convert bits to Bytes, divide by 8 because 1 Byte = 8 bits. <br>Calculation: 64 ÷ 8 = <strong>8 Bytes</strong>."
+            renderFeedback('q4_feedback', false, "",
+                "To make 200: 128 fits (1), remainder 72. 64 fits (1), remainder 8. 8 fits (1), remainder 0. All other positions are 0. The 8-bit binary string is <strong>11001000</strong>."
             );
         }
     }
 
-    // Real-World Scenario Check
-    function checkScenario() {
-        const selected = document.querySelector('input[name="scenario_opt"]:checked');
+    // Real-World Thinking Check
+    function checkOverflow() {
+        const selected = document.querySelector('input[name="overflow_opt"]:checked');
         if (!selected) {
-            alert("Please select an option before submitting!");
+            alert("Please select an answer before submitting!");
             return;
         }
 
         if (selected.value === 'B') {
-            displayFeedback('scenario_feedback', true, 
-                "3 GiB = 3 × 1,024 = 3,072 MiB. Since your USB drive only has 2,500 MiB, it is too small by 572 MiB!",
+            renderFeedback('overflow_feedback', true,
+                "Correct! An 8-bit system can only hold values from 0 to 255. Trying to store 256 causes an <strong>overflow error</strong> because extra bits are needed.",
                 ""
             );
-        } else if (selected.value === 'A') {
-            displayFeedback('scenario_feedback', false, "", 
-                "Be careful: 3 GiB is equal to <strong>3,072 MiB</strong> (3 × 1,024). Because 2,500 MiB is smaller than 3,072 MiB, the software will not fit!"
-            );
-        } else if (selected.value === 'C') {
-            displayFeedback('scenario_feedback', false, "", 
-                "Not quite. In IEC binary prefixes, 1 GiB = 1,024 MiB (not 10,000 MiB). So 3 GiB = 3,072 MiB. The drive is short by 572 MiB."
+        } else {
+            renderFeedback('overflow_feedback', false, "",
+                "Incorrect. An 8-bit register cannot represent 256 because 256 is 100000000 in binary (which requires 9 bits). This condition is called an <strong>overflow error</strong>."
             );
         }
     }
